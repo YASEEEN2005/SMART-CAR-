@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Smart Car Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>SMART CAR DEV-1</h1>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="document.getElementById('instructionModal').style.display='flex'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                </button>
+                <div class="status-container">
+                    <div class="status-dot"></div>
+                    <span id="status">Running</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="camera-section">
+            <div class="camera-frame">
+                <div class="wifi-warning">
+                    <div class="wifi-icon">
+                        <div class="wifi-wave wave3"></div>
+                        <div class="wifi-wave wave2"></div>
+                        <div class="wifi-wave wave1"></div>
+                    </div>
+                    <p>Connect the car WiFi to view the live video</p>
+                </div>
+                <img id="cameraImage" src="">
+                <div class="camera-overlay"></div>
+                <p class="camera-feed-text">LIVE FEED</p>
+            </div>
+        </section>
+
+        <div class="controls-container">
+            <section class="d-pad">
+                <div class="pad-row">
+                    <button class="control-btn up" ontouchstart='sendButtonInput("MoveCar","1")' ontouchend='sendButtonInput("MoveCar","0")' onmousedown='sendButtonInput("MoveCar","1")' onmouseup='sendButtonInput("MoveCar","0")'>&#8679;</button>
+                </div>
+                <div class="pad-row middle">
+                    <button class="control-btn left" ontouchstart='sendButtonInput("MoveCar","3")' ontouchend='sendButtonInput("MoveCar","0")' onmousedown='sendButtonInput("MoveCar","3")' onmouseup='sendButtonInput("MoveCar","0")'>&#8678;</button>
+                    <div class="center-core"></div>
+                    <button class="control-btn right" ontouchstart='sendButtonInput("MoveCar","4")' ontouchend='sendButtonInput("MoveCar","0")' onmousedown='sendButtonInput("MoveCar","4")' onmouseup='sendButtonInput("MoveCar","0")'>&#8680;</button>
+                </div>
+                <div class="pad-row">
+                    <button class="control-btn down" ontouchstart='sendButtonInput("MoveCar","2")' ontouchend='sendButtonInput("MoveCar","0")' onmousedown='sendButtonInput("MoveCar","2")' onmouseup='sendButtonInput("MoveCar","0")'>&#8681;</button>
+                </div>
+            </section>
+
+            <section class="sliders">
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Speed</label>
+                        <span class="value-display blue" id="speedValue">150</span>
+                    </div>
+                    <input type="range" min="0" max="255" value="150" class="neon-slider" id="Speed" oninput='document.getElementById("speedValue").innerText=this.value; if(typeof sendButtonInput === "function") sendButtonInput("Speed",this.value);'>
+                </div>
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Light</label>
+                        <span class="value-display red" id="lightValue">0</span>
+                    </div>
+                    <input type="range" min="0" max="255" value="0" class="neon-slider" id="Light" oninput='document.getElementById("lightValue").innerText=this.value; if(typeof sendButtonInput === "function") sendButtonInput("Light",this.value);'>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Instruction Modal -->
+    <div id="instructionModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Quick Start Guide</h2>
+                <button class="close-btn" onclick="document.getElementById('instructionModal').style.display='none'">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <p>Power on the Smart Car. Wait until you see the <span class="highlight-blue">blue light</span> turn on.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <p>Place the car securely on a flat running surface.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <p>Use your smartphone to connect to the car's WiFi network: <span class="highlight-network">smart car</span>.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <p>Open the designated IP Address in your browser to view the live feed and control the car!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
